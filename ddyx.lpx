@@ -2,26 +2,25 @@
 #!desc=铛铛一下自动签到、抽奖。满0.3元自动提现。支持手动填入10个账号Token或抓包持久化，成功后可在编辑参数中关闭抓包。
 #!icon=https://raw.githubusercontent.com/yuhuohua/tupiao/refs/heads/main/ddyx.png
 #!author=〈ザㄩメ火华
-#!arguments-desc=CRON定时设置: 定时执行的时间; 抓取开关: 开关控制Token捕获; 账号1~10Token: 支持直接填token或 token#备注
 
 [Argument]
-CRON定时设置 = input, "0 9 * * *", tag=CRON定时设置, desc=定时执行的时间
-抓取开关 = switch, true, true, tag=抓取Token开关, desc=默认开启。抓取Token成功后, 可关闭此开关
-账号1Token = input, "", tag=账号1Token, desc=可选，支持 token 或 token#备注
-账号2Token = input, "", tag=账号2Token, desc=可选，支持 token 或 token#备注
-账号3Token = input, "", tag=账号3Token, desc=可选，支持 token 或 token#备注
-账号4Token = input, "", tag=账号4Token, desc=可选，支持 token 或 token#备注
-账号5Token = input, "", tag=账号5Token, desc=可选，支持 token 或 token#备注
-账号6Token = input, "", tag=账号6Token, desc=可选，支持 token 或 token#备注
-账号7Token = input, "", tag=账号7Token, desc=可选，支持 token 或 token#备注
-账号8Token = input, "", tag=账号8Token, desc=可选，支持 token 或 token#备注
-账号9Token = input, "", tag=账号9Token, desc=可选，支持 token 或 token#备注
-账号10Token = input, "", tag=账号10Token, desc=可选，支持 token 或 token#备注
+CRON定时设置=input,"0 9 * * *",tag=CRON定时设置,desc=CRON定时设置
+抓取开关=switch,true,true,tag=抓取Token开关,desc=默认开启。抓取Token成功后,可关闭此开关
+账号1Token=input,"",tag=账号1Token,desc=支持 token 或 token#备注
+账号2Token=input,"",tag=账号2Token,desc=支持 token 或 token#备注
+账号3Token=input,"",tag=账号3Token,desc=支持 token 或 token#备注
+账号4Token=input,"",tag=账号4Token,desc=支持 token 或 token#备注
+账号5Token=input,"",tag=账号5Token,desc=支持 token 或 token#备注
+账号6Token=input,"",tag=账号6Token,desc=支持 token 或 token#备注
+账号7Token=input,"",tag=账号7Token,desc=支持 token 或 token#备注
+账号8Token=input,"",tag=账号8Token,desc=支持 token 或 token#备注
+账号9Token=input,"",tag=账号9Token,desc=支持 token 或 token#备注
+账号10Token=input,"",tag=账号10Token,desc=支持 token 或 token#备注
 
 [Script]
-http-request ^https:\/\/vues\.dd1x\.cn\/api\/my\/get_order_first script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/ddyx.js, requires-body=false, tag=铛铛一下抓取Token, enable={抓取开关}
+http-request ^https:\/\/vues\.dd1x\.cn\/api\/my\/get_order_first script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/ddyx.js,requires-body=false,tag=铛铛一下抓取Token,enable={抓取开关}
 
-cron {CRON定时设置} script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/ddyx.js?t1={账号1Token}&t2={账号2Token}&t3={账号3Token}&t4={账号4Token}&t5={账号5Token}&t6={账号6Token}&t7={账号7Token}&t8={账号8Token}&t9={账号9Token}&t10={账号10Token}, tag=铛铛一下日常任务
+cron {CRON定时设置} script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/ddyx.js,timeout=600,tag=铛铛一下日常任务,argument=[{账号1Token},{账号2Token},{账号3Token},{账号4Token},{账号5Token},{账号6Token},{账号7Token},{账号8Token},{账号9Token},{账号10Token}]
 
 [MITM]
 hostname = vues.dd1x.cn
